@@ -683,7 +683,9 @@ def generate_markdown_report(df_all_results: pd.DataFrame, split_summary: pd.Dat
         split_trend = "falls with each increase in training share"
     else:
         split_trend = "does not change steadily with training share"
-    split_range = split_means.max() - split_means.min()
+    # Ranges come from the unrounded averages; the tables round theirs to four places
+    split_exact = df_all_results.groupby('Split Label')['Test Accuracy'].mean()
+    split_range = split_exact.max() - split_exact.min()
     split_means_text = ", ".join(f"{v:.4f}" for v in split_means)
     split_order_text = f"{by_train_share[0]} to {by_train_share[-1]}"
 
@@ -842,7 +844,8 @@ def generate_markdown_report(df_all_results: pd.DataFrame, split_summary: pd.Dat
         # Conclusions
         f.write("---\n\n")
         f.write("## Conclusions\n\n")
-        kernel_range = kernel_avg['Test Mean'].max() - kernel_avg['Test Mean'].min()
+        kernel_exact = shared_results.groupby('Kernel')['Test Accuracy'].mean()
+        kernel_range = kernel_exact.max() - kernel_exact.min()
         f.write(f"1. **Kernel:** {best_kernel} has the highest average test accuracy on Problems {shared_label} ")
         f.write(f"({best_kernel_acc:.4f}); the kernel averages span {kernel_range:.4f}.\n\n")
         f.write(f"2. **Split:** average test accuracy differs by {split_range:.4f} across the ratios ")

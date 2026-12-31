@@ -6,7 +6,7 @@
 **Assignment #1: Parzen Classifiers – Distances in ML**  
 **Author:** Ryan Kamp  
 **Due Date:** January 27, 2026  
-**Generated:** November 12, 2026
+**Generated:** December 30, 2026
 
 ---
 
@@ -160,9 +160,9 @@ The following plots are available in this folder:
 
 ## Conclusions
 
-1. **Kernel:** Gaussian has the highest average test accuracy on Problems 2, 3, 4 (0.9682); the kernel averages span 0.1939.
+1. **Kernel:** Gaussian has the highest average test accuracy on Problems 2, 3, 4 (0.9682); the kernel averages span 0.1938.
 
-2. **Split:** average test accuracy differs by 0.0376 across the ratios and does not change steadily with training share. With one split per ratio, all from the same shuffle, this comparison does not identify a best ratio; repeated_splits.py evaluates each ratio over 500 random splits.
+2. **Split:** average test accuracy differs by 0.0377 across the ratios and does not change steadily with training share. With one split per ratio, all from the same shuffle, this comparison does not identify a best ratio; repeated_splits.py evaluates each ratio over 500 random splits.
 
 ---
 
